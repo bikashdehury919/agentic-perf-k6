@@ -13,6 +13,7 @@ const ENDPOINT_P95_MS: Record<EndpointName, number> = {
   [EP.tools]: 200,
   [EP.ingredients]: 200,
   [EP.recommend]: 400,
+  [EP.pizzaById]: 200, // primary-key read, same class as the other GETs
   [EP.register]: 500,
   [EP.login]: 500,
   [EP.rate]: 300,

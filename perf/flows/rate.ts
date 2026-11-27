@@ -30,7 +30,7 @@ function login(env: EnvironmentConfig): ApiClient {
   return client;
 }
 
-/** Registered user: get a recommendation, rate it 1-5 stars, read own ratings back. */
+/** Registered user: get a recommendation, view it by id, rate it 1-5 stars, read own ratings back. */
 export function rateFlow(env: EnvironmentConfig, restrictions: readonly object[]): void {
   const client = login(env);
   const started = Date.now();
@@ -48,6 +48,10 @@ export function rateFlow(env: EnvironmentConfig, restrictions: readonly object[]
   think(env.thinkTime);
 
   if (pizzaId !== undefined) {
+    // Spec: GET /api/pizza/{id} returns the Pizza object unwrapped (not { pizza: ... }).
+    group('rate: view pizza', () => {
+      client.get(EP.pizzaById, `/api/pizza/${pizzaId}`, { validate: (r) => r.json('id') === pizzaId });
+    });
     group('rate: rate pizza', () => {
       const res = client.post(EP.rate, '/api/ratings', { stars: randInt(1, 5), pizza_id: pizzaId }, {
         expectedStatus: 201,

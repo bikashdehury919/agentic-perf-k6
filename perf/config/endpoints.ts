@@ -8,6 +8,7 @@ export const EP = {
   tools: 'GET /api/tools',
   ingredients: 'GET /api/ingredients/:type',
   recommend: 'POST /api/pizza',
+  pizzaById: 'GET /api/pizza/:id',
   register: 'POST /api/users',
   login: 'POST /api/users/token/login',
   rate: 'POST /api/ratings',

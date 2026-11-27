@@ -5,7 +5,7 @@ export type ProfileName = 'smoke' | 'load' | 'stress' | 'spike' | 'soak';
 /**
  * Workload model: two user journeys sharing traffic ~80/20.
  *  - browse: anonymous visitor -> quote, menu data, pizza recommendation
- *  - rate:   registered user  -> login (once per VU), recommendation, rate it, list ratings
+ *  - rate:   registered user  -> login (once per VU), recommendation, view it, rate it, list ratings
  * Load-like profiles use the open model (arrival-rate) so a slow system still receives
  * the planned traffic (avoids coordinated omission).
  */
