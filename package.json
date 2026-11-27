@@ -1,0 +1,33 @@
+{
+  "name": "agentic-perf-k6",
+  "version": "2.0.0",
+  "private": true,
+  "description": "k6 + TypeScript performance testing framework against Grafana QuickPizza, with a Claude Code analysis agent and GitHub Actions",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "target:up": "docker compose up -d quickpizza && tsx scripts/wait-for-target.ts",
+    "target:down": "docker compose down",
+    "target:logs": "docker compose logs --tail=100 quickpizza",
+    "typecheck": "tsc -p tsconfig.json",
+    "perf:inspect": "k6 inspect perf/tests/quickpizza.test.ts",
+    "perf:smoke": "cross-env PROFILE=smoke npm run perf:run",
+    "perf:load": "cross-env PROFILE=load npm run perf:run",
+    "perf:stress": "cross-env PROFILE=stress npm run perf:run",
+    "perf:spike": "cross-env PROFILE=spike npm run perf:run",
+    "perf:soak": "cross-env PROFILE=soak npm run perf:run",
+    "perf:run": "tsx scripts/run-k6.ts",
+    "perf:compare": "tsx scripts/compare-baseline.ts",
+    "perf:context": "tsx scripts/build-agent-context.ts",
+    "baseline:update": "tsx scripts/update-baseline.ts",
+    "test:scripts": "tsx --test scripts/**/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/k6": "^2.4.1",
+    "@types/node": "^22.20.7",
+    "cross-env": "^7.0.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}
