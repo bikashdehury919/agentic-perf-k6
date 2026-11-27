@@ -1,0 +1,12 @@
+# System under test: Grafana QuickPizza (official k6 demo app), run locally.
+# Load tests run against THIS local copy, never against the public instance.
+#   npm run target:up                    normal (2 CPUs)
+#   QP_CPUS=0.1 npm run target:up        starved CPU -> realistic "infra regression" to demo the gate
+services:
+  quickpizza:
+    image: ghcr.io/grafana/quickpizza-local:latest
+    container_name: quickpizza
+    ports:
+      - "3333:3333"
+    cpus: ${QP_CPUS:-2}
+    restart: unless-stopped
