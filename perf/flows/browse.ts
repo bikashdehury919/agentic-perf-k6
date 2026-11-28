@@ -15,11 +15,12 @@ export function browseFlow(env: EnvironmentConfig, restrictions: readonly object
   api ??= new ApiClient(env.baseUrl, anonymousToken());
   const client = api;
   const started = Date.now();
+  let thinkMs = 0;
 
   group('browse: home page', () => {
     client.get(EP.quotes, '/api/quotes', { validate: (r) => Array.isArray(r.json('quotes')) });
   });
-  think(env.thinkTime);
+  thinkMs += think(env.thinkTime);
 
   group('browse: pizza builder data', () => {
     client.get(EP.doughs, '/api/doughs', { validate: (r) => Array.isArray(r.json('doughs')) });
@@ -28,7 +29,7 @@ export function browseFlow(env: EnvironmentConfig, restrictions: readonly object
       validate: (r) => Array.isArray(r.json('ingredients')),
     });
   });
-  think(env.thinkTime);
+  thinkMs += think(env.thinkTime);
 
   group('browse: get recommendation', () => {
     const res = client.post(EP.recommend, '/api/pizza', pick(restrictions), {
@@ -37,6 +38,6 @@ export function browseFlow(env: EnvironmentConfig, restrictions: readonly object
     if (res.status === 200) pizzasRecommended.add(1);
   });
 
-  journeyBrowseDuration.add(Date.now() - started);
+  journeyBrowseDuration.add(Date.now() - started - thinkMs);
   think(env.thinkTime);
 }

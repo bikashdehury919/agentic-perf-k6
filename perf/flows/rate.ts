@@ -34,6 +34,7 @@ function login(env: EnvironmentConfig): ApiClient {
 export function rateFlow(env: EnvironmentConfig, restrictions: readonly object[]): void {
   const client = login(env);
   const started = Date.now();
+  let thinkMs = 0;
 
   let pizzaId: number | undefined;
   group('rate: get recommendation', () => {
@@ -45,7 +46,7 @@ export function rateFlow(env: EnvironmentConfig, restrictions: readonly object[]
       pizzaId = res.json('pizza.id') as number;
     }
   });
-  think(env.thinkTime);
+  thinkMs += think(env.thinkTime);
 
   if (pizzaId !== undefined) {
     // Spec: GET /api/pizza/{id} returns the Pizza object unwrapped (not { pizza: ... }).
@@ -64,6 +65,6 @@ export function rateFlow(env: EnvironmentConfig, restrictions: readonly object[]
     });
   }
 
-  journeyRateDuration.add(Date.now() - started);
+  journeyRateDuration.add(Date.now() - started - thinkMs);
   think(env.thinkTime);
 }

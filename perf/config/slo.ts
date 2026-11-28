@@ -30,8 +30,9 @@ export function buildThresholds(profile: ProfileName, envMultiplier = 1): Record
     http_req_duration: [`p(95)<${500 * m}`, `p(99)<${1200 * m}`],
     checks: [heavy ? 'rate>0.95' : 'rate>0.99'],
     business_errors: [heavy ? 'rate<0.05' : 'rate<0.01'],
-    journey_browse_duration: [`p(95)<${1500 * m}`],
-    journey_rate_duration: [`p(95)<${1500 * m}`],
+    // Journey = active time (think time excluded): browse = 5 calls, rate = 4 calls.
+    journey_browse_duration: [`p(95)<${1000 * m}`],
+    journey_rate_duration: [`p(95)<${1000 * m}`],
   };
   for (const [name, p95] of Object.entries(ENDPOINT_P95_MS)) {
     // Sub-metric thresholds also make these series appear in the summary/baseline.
