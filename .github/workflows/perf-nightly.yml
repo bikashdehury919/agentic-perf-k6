@@ -78,7 +78,7 @@ jobs:
             gh issue create --title "$TITLE" --label performance --body-file reports/issue.md
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: perf-nightly-${{ env.PROFILE }}-${{ github.run_id }}
