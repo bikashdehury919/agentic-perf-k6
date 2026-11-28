@@ -1,0 +1,147 @@
+name: Performance · PR gate + AI analysis
+
+on:
+  pull_request:
+    paths:
+      - "perf/**"
+      - "scripts/**"
+      - "baselines/**"
+      - "docker-compose.yml"
+      - ".claude/**"
+      - ".github/workflows/perf-pr.yml"
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "k6 profile"
+        type: choice
+        options: [smoke, load, stress, spike]
+        default: smoke
+      target_cpus:
+        description: "CPU limit for the QuickPizza container (e.g. 0.1 to demo a regression)"
+        default: "2"
+
+concurrency:
+  group: perf-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  id-token: write # required by claude-code-action's GitHub App auth
+
+env:
+  PROFILE: ${{ inputs.profile || 'smoke' }}
+  TEST_ENV: ci
+  CI: "true"
+  PERF_REGRESSION_TOLERANCE: "20"
+  # Empty -> docker-compose.yml default applies (so a PR that edits the compose file is what gets tested)
+  QP_CPUS: ${{ inputs.target_cpus }}
+  # Fork PRs get no secrets -> the AI step is skipped, the deterministic gate still runs.
+  HAS_CLAUDE: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+
+jobs:
+  perf:
+    name: k6 ${{ inputs.profile || 'smoke' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # needed to diff against the base branch
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck k6 scripts + tooling
+        run: npm run typecheck
+
+      - name: Gate logic unit tests
+        run: npm run test:scripts
+
+      - name: Start QuickPizza (system under test, Docker)
+        run: |
+          mkdir -p reports
+          npm run target:up
+          docker compose ps
+
+      - name: Install k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Validate k6 script
+        run: k6 version && npm run perf:inspect > /dev/null
+
+      - name: Run k6 (${{ env.PROFILE }})
+        id: k6
+        continue-on-error: true # exit 99 = SLO breach; we still want the gate + analysis
+        run: npm run perf:run
+
+      - name: Capture target log
+        if: always()
+        run: docker compose logs --no-color --tail=200 quickpizza > reports/target.log 2>&1 || true
+
+      - name: Deterministic baseline gate
+        if: always() && hashFiles('reports/summary.json') != ''
+        run: npm run perf:compare -- --no-fail
+
+      - name: Build agent brief
+        if: always() && hashFiles('reports/summary.json') != ''
+        run: npm run perf:context
+
+      - name: Job summary
+        if: always() && hashFiles('reports/comparison.md') != ''
+        run: cat reports/comparison.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: ":robot: Claude performance analysis"
+        if: always() && env.HAS_CLAUDE == 'true' && hashFiles('reports/agent-context.md') != ''
+        continue-on-error: true # AI is advisory: an outage must never block merges
+        timeout-minutes: 10
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # or, with a Claude subscription: claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: "/perf-analyze ci"
+          claude_args: |
+            --model sonnet
+            --max-turns 12
+            --allowedTools "Read,Glob,Grep,Write"
+
+      - name: Compose PR comment
+        if: always() && hashFiles('reports/comparison.md') != ''
+        run: |
+          {
+            cat reports/comparison.md
+            echo
+            if [ -f reports/ai-analysis.md ]; then cat reports/ai-analysis.md; else echo "_AI analysis not available for this run._"; fi
+            echo
+            echo "---"
+            echo ":package: HTML dashboard, summary.json and JUnit: [workflow artifacts](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+          } > reports/pr-comment.md
+          if [ -f reports/ai-analysis.md ]; then cat reports/ai-analysis.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Post sticky PR comment
+        if: always() && github.event_name == 'pull_request' && hashFiles('reports/pr-comment.md') != ''
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: perf-gate
+          path: reports/pr-comment.md
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-reports-${{ env.PROFILE }}-${{ github.run_id }}
+          path: reports/
+          retention-days: 14
+
+      - name: Enforce gate
+        if: always()
+        run: |
+          if [ ! -f reports/comparison.json ]; then echo "::error::No comparison produced (k6 failed to run)"; exit 1; fi
+          VERDICT=$(node -p "require('./reports/comparison.json').verdict")
+          echo "Gate verdict: $VERDICT"
+          if [ "$VERDICT" = "FAIL" ]; then echo "::error::Performance gate FAILED - see PR comment"; exit 1; fi

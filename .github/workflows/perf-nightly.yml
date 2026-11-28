@@ -1,0 +1,86 @@
+name: Performance · nightly load + triage
+
+on:
+  schedule:
+    - cron: "17 2 * * 1-5" # 02:17 UTC on weekdays
+  workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        options: [load, stress, spike, soak]
+        default: load
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+
+env:
+  PROFILE: ${{ inputs.profile || 'load' }}
+  TEST_ENV: ci
+  CI: "true"
+
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Start QuickPizza
+        run: mkdir -p reports && npm run target:up
+
+      - uses: grafana/setup-k6-action@v1
+
+      - name: Run k6 (${{ env.PROFILE }})
+        continue-on-error: true
+        run: npm run perf:run
+
+      - name: Gate + brief
+        if: always() && hashFiles('reports/summary.json') != ''
+        run: |
+          docker compose logs --no-color --tail=200 quickpizza > reports/target.log 2>&1 || true
+          npm run perf:compare -- --no-fail
+          npm run perf:context
+          cat reports/comparison.md >> "$GITHUB_STEP_SUMMARY"
+          echo "VERDICT=$(node -p "require('./reports/comparison.json').verdict")" >> "$GITHUB_ENV"
+
+      - name: ":robot: Claude triage (only when not PASS)"
+        if: always() && env.VERDICT != 'PASS' && hashFiles('reports/agent-context.md') != ''
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: "/perf-analyze ci"
+          claude_args: |
+            --model sonnet
+            --max-turns 12
+            --allowedTools "Read,Glob,Grep,Write"
+
+      - name: Open or update triage issue
+        if: always() && env.VERDICT == 'FAIL'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Nightly perf regression: ${PROFILE}"
+          { cat reports/comparison.md; echo; cat reports/ai-analysis.md 2>/dev/null || true;
+            echo; echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > reports/issue.md
+          EXISTING=$(gh issue list --state open --label performance --search "$TITLE in:title" --json number -q '.[0].number')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file reports/issue.md
+          else
+            gh label create performance --color B60205 --force >/dev/null 2>&1 || true
+            gh issue create --title "$TITLE" --label performance --body-file reports/issue.md
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-nightly-${{ env.PROFILE }}-${{ github.run_id }}
+          path: reports/
+          retention-days: 30

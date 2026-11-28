@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm run typecheck)",
+      "Bash(npm run perf:inspect)",
+      "Bash(npm run perf:smoke)",
+      "Bash(npm run perf:compare)",
+      "Bash(npm run perf:compare *)",
+      "Bash(npm run perf:context)",
+      "Bash(npm run test:scripts)",
+      "Bash(npm run target:up)",
+      "Bash(npm run target:logs)",
+      "Bash(k6 version)",
+      "Bash(k6 inspect *)",
+      "Bash(curl -s http://localhost:3333/*)",
+      "Bash(git diff *)",
+      "Bash(git status)",
+      "Bash(git log *)",
+      "WebFetch(domain:raw.githubusercontent.com)"
+    ],
+    "ask": [
+      "Bash(npm run perf:load)",
+      "Bash(npm run perf:stress)",
+      "Bash(npm run perf:spike)",
+      "Bash(npm run perf:soak)",
+      "Bash(npm run target:down)",
+      "Bash(npm run baseline:update)",
+      "Bash(npm run baseline:update *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(git push *)",
+      "Bash(rm -rf *)"
+    ]
+  }
+}
