@@ -8,5 +8,5 @@ services:
     container_name: quickpizza
     ports:
       - "3333:3333"
-    cpus: ${QP_CPUS:-0.1}
+    cpus: ${QP_CPUS:-0.05}
     restart: unless-stopped
