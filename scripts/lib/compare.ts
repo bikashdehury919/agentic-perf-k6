@@ -45,7 +45,12 @@ export function bandFor(metric: string, opts: CompareOptions): CompareOptions {
   };
 }
 
-export function compare(current: Snapshot, baseline: Snapshot | undefined, k6ExitCode: number, opts: CompareOptions = DEFAULT_OPTIONS): Comparison {
+export function compare(
+  current: Snapshot,
+  baseline: Snapshot | undefined,
+  k6ExitCode: number,
+  opts: CompareOptions = DEFAULT_OPTIONS,
+): Comparison {
   const reasons: string[] = [];
   const thresholdsFailed = current.thresholds.filter((t) => !t.ok).map((t) => `${t.metric}: ${t.expression}`);
   if (thresholdsFailed.length) reasons.push(`${thresholdsFailed.length} SLO threshold(s) failed`);
@@ -95,7 +100,13 @@ function diffTrend(metric: string, stat: string, base: number | undefined, cur: 
   return { metric, stat, baseline: base, current: cur, deltaPct, status };
 }
 
-function diffErrorRate(metric: string, base: number | undefined, cur: number | undefined, o: CompareOptions, dir: 'higher-is-worse' | 'lower-is-worse'): MetricDiff {
+function diffErrorRate(
+  metric: string,
+  base: number | undefined,
+  cur: number | undefined,
+  o: CompareOptions,
+  dir: 'higher-is-worse' | 'lower-is-worse',
+): MetricDiff {
   if (base === undefined) return { metric, stat: 'rate', current: cur, status: 'new' };
   if (cur === undefined) return { metric, stat: 'rate', baseline: base, status: 'missing' };
   const worse = dir === 'higher-is-worse' ? cur - base : base - cur;
@@ -104,5 +115,12 @@ function diffErrorRate(metric: string, base: number | undefined, cur: number | u
 }
 
 function info(metric: string, stat: string, base?: number, cur?: number): MetricDiff {
-  return { metric, stat, baseline: base, current: cur, deltaPct: base !== undefined && cur !== undefined ? pct(base, cur) : undefined, status: 'ok' };
+  return {
+    metric,
+    stat,
+    baseline: base,
+    current: cur,
+    deltaPct: base !== undefined && cur !== undefined ? pct(base, cur) : undefined,
+    status: 'ok',
+  };
 }

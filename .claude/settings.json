@@ -28,11 +28,6 @@
       "Bash(npm run baseline:update)",
       "Bash(npm run baseline:update *)"
     ],
-    "deny": [
-      "Read(./.env)",
-      "Read(./.env.*)",
-      "Bash(git push *)",
-      "Bash(rm -rf *)"
-    ]
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Bash(git push *)", "Bash(rm -rf *)"]
   }
 }

@@ -18,23 +18,71 @@ export function buildScenarios(profile: ProfileName): Record<string, Scenario> {
       };
     case 'load':
       return {
-        browse: rampingRate('browse', 20, [['1m', 20], ['3m', 20], ['30s', 0]]),
-        rate: rampingRate('rate', 5, [['1m', 5], ['3m', 5], ['30s', 0]]),
+        browse: rampingRate('browse', 20, [
+          ['1m', 20],
+          ['3m', 20],
+          ['30s', 0],
+        ]),
+        rate: rampingRate('rate', 5, [
+          ['1m', 5],
+          ['3m', 5],
+          ['30s', 0],
+        ]),
       };
     case 'stress':
       return {
-        browse: rampingRate('browse', 30, [['1m', 30], ['2m', 60], ['2m', 100], ['1m', 0]]),
-        rate: rampingRate('rate', 8, [['1m', 8], ['2m', 15], ['2m', 25], ['1m', 0]]),
+        browse: rampingRate('browse', 30, [
+          ['1m', 30],
+          ['2m', 60],
+          ['2m', 100],
+          ['1m', 0],
+        ]),
+        rate: rampingRate('rate', 8, [
+          ['1m', 8],
+          ['2m', 15],
+          ['2m', 25],
+          ['1m', 0],
+        ]),
       };
     case 'spike':
       return {
-        browse: rampingRate('browse', 80, [['20s', 10], ['10s', 150], ['1m', 150], ['10s', 10], ['30s', 0]]),
-        rate: rampingRate('rate', 20, [['20s', 3], ['10s', 30], ['1m', 30], ['10s', 3], ['30s', 0]]),
+        browse: rampingRate('browse', 80, [
+          ['20s', 10],
+          ['10s', 150],
+          ['1m', 150],
+          ['10s', 10],
+          ['30s', 0],
+        ]),
+        rate: rampingRate('rate', 20, [
+          ['20s', 3],
+          ['10s', 30],
+          ['1m', 30],
+          ['10s', 3],
+          ['30s', 0],
+        ]),
       };
     case 'soak':
       return {
-        browse: { executor: 'constant-arrival-rate', exec: 'browse', rate: 15, timeUnit: '1s', duration: '1h', preAllocatedVUs: 20, maxVUs: 100, tags: { journey: 'browse' } },
-        rate: { executor: 'constant-arrival-rate', exec: 'rate', rate: 4, timeUnit: '1s', duration: '1h', preAllocatedVUs: 10, maxVUs: 40, tags: { journey: 'rate' } },
+        browse: {
+          executor: 'constant-arrival-rate',
+          exec: 'browse',
+          rate: 15,
+          timeUnit: '1s',
+          duration: '1h',
+          preAllocatedVUs: 20,
+          maxVUs: 100,
+          tags: { journey: 'browse' },
+        },
+        rate: {
+          executor: 'constant-arrival-rate',
+          exec: 'rate',
+          rate: 4,
+          timeUnit: '1s',
+          duration: '1h',
+          preAllocatedVUs: 10,
+          maxVUs: 40,
+          tags: { journey: 'rate' },
+        },
       };
     default:
       throw new Error(`Unknown PROFILE "${profile}"`);

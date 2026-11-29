@@ -19,9 +19,14 @@ function login(env: EnvironmentConfig): ApiClient {
 
   group('rate: register + login', () => {
     client.post(EP.register, '/api/users', { username, password: PASSWORD }, { expectedStatus: 201 });
-    const res = client.post(EP.login, '/api/users/token/login', { username, password: PASSWORD }, {
-      validate: (r) => typeof r.json('token') === 'string',
-    });
+    const res = client.post(
+      EP.login,
+      '/api/users/token/login',
+      { username, password: PASSWORD },
+      {
+        validate: (r) => typeof r.json('token') === 'string',
+      },
+    );
     if (res.status !== 200) fail(`login failed for ${username}: HTTP ${res.status}`);
     client.setToken(res.json('token') as string);
   });
@@ -54,10 +59,15 @@ export function rateFlow(env: EnvironmentConfig, restrictions: readonly object[]
       client.get(EP.pizzaById, `/api/pizza/${pizzaId}`, { validate: (r) => r.json('id') === pizzaId });
     });
     group('rate: rate pizza', () => {
-      const res = client.post(EP.rate, '/api/ratings', { stars: randInt(1, 5), pizza_id: pizzaId }, {
-        expectedStatus: 201,
-        validate: (r) => r.json('pizza_id') === pizzaId,
-      });
+      const res = client.post(
+        EP.rate,
+        '/api/ratings',
+        { stars: randInt(1, 5), pizza_id: pizzaId },
+        {
+          expectedStatus: 201,
+          validate: (r) => r.json('pizza_id') === pizzaId,
+        },
+      );
       if (res.status === 201) ratingsCreated.add(1);
     });
     group('rate: my ratings', () => {
