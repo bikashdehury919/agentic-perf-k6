@@ -34,7 +34,7 @@ env:
   # Empty -> docker-compose.yml default applies (so a PR that edits the compose file is what gets tested)
   QP_CPUS: ${{ inputs.target_cpus }}
   # Fork PRs get no secrets -> the AI step is skipped, the deterministic gate still runs.
-  HAS_CLAUDE: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+  HAS_CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
 
 jobs:
   perf:

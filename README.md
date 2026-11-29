@@ -498,7 +498,7 @@ claude setup-token && gh secret set CLAUDE_CODE_OAUTH_TOKEN     # with a Claude 
 gh secret set ANTHROPIC_API_KEY                                 # with API credits
 ```
 
-The workflows in this repository use `CLAUDE_CODE_OAUTH_TOKEN`. Without any secret, everything still runs except the AI analysis.
+The workflows in this repository use `CLAUDE_CODE_OAUTH_TOKEN`. To use an API key instead, store `ANTHROPIC_API_KEY` and, in the three workflows, replace `claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}` with `anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}` (and the `HAS_CLAUDE` check in `perf-pr.yml`). Without a secret, everything still runs except the AI analysis.
 
 ---
 
