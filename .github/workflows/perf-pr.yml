@@ -1,14 +1,8 @@
 name: Performance · PR gate + AI analysis
 
+# Security: keep `pull_request` (fork PRs get no secrets). Never switch to `pull_request_target`.
 on:
-  pull_request:
-    paths:
-      - "perf/**"
-      - "scripts/**"
-      - "baselines/**"
-      - "docker-compose.yml"
-      - ".claude/**"
-      - ".github/workflows/perf-pr.yml"
+  pull_request: # every PR: "k6 smoke" is a required check, so it must always report
   workflow_dispatch:
     inputs:
       profile:
@@ -57,11 +51,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Typecheck k6 scripts + tooling
-        run: npm run typecheck
-
-      - name: Gate logic unit tests
-        run: npm run test:scripts
+      - name: Typecheck, lint, format and unit tests
+        run: npm run check
 
       - name: Start QuickPizza (system under test, Docker)
         run: |
@@ -71,6 +62,8 @@ jobs:
 
       - name: Install k6
         uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: "K6_VERSION_HERE"
 
       - name: Validate k6 script
         run: k6 version && npm run perf:inspect > /dev/null
@@ -103,7 +96,6 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          # or, with a Claude subscription: claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: "/perf-analyze ci"
           claude_args: |
             --model sonnet
