@@ -4,7 +4,7 @@
 #   QP_CPUS=0.1 npm run target:up        starved CPU -> realistic "infra regression" to demo the gate
 services:
   quickpizza:
-    image: ghcr.io/grafana/quickpizza-local:latest
+    image: ghcr.io/grafana/quickpizza-local@sha256:43c33138705e78ec26a0f057e0e6144663ddb7a82a66bb7a0083245965a70244
     container_name: quickpizza
     ports:
       - "3333:3333"

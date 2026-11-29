@@ -1,5 +1,5 @@
-// jslib helpers (fetched by k6 at runtime; type declarations in perf/types/jslib.d.ts)
-import { jUnit, textSummary } from 'https://jslib.k6.io/k6-summary/0.1.0/index.js';
+// k6-summary 0.1.0 from jslib.k6.io, vendored in perf/lib/vendor/ (no download at run time)
+import { jUnit, textSummary } from './vendor/k6-summary.js';
 
 export interface RunMeta {
   profile: string;

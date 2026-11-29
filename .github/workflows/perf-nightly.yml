@@ -25,8 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -35,7 +35,9 @@ jobs:
       - name: Start QuickPizza
         run: mkdir -p reports && npm run target:up
 
-      - uses: grafana/setup-k6-action@v1
+      - uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1
+        with:
+          k6-version: "2.4.0"
 
       - name: Run k6 (${{ env.PROFILE }})
         continue-on-error: true
@@ -53,7 +55,7 @@ jobs:
       - name: ":robot: Claude triage (only when not PASS)"
         if: always() && env.VERDICT != 'PASS' && hashFiles('reports/agent-context.md') != ''
         continue-on-error: true
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: "/perf-analyze ci"
@@ -78,7 +80,7 @@ jobs:
             gh issue create --title "$TITLE" --label performance --body-file reports/issue.md
           fi
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         if: always()
         with:
           name: perf-nightly-${{ env.PROFILE }}-${{ github.run_id }}
