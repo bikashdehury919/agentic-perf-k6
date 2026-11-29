@@ -17,4 +17,6 @@ if (failed.length && !process.argv.includes('--force')) {
 mkdirSync('baselines', { recursive: true });
 const path = `baselines/${snapshot.profile}.json`;
 writeFileSync(path, JSON.stringify(snapshot, null, 2) + '\n');
-console.log(`Baseline written: ${path} (${Object.keys(snapshot.metrics).length} metrics, commit ${snapshot.gitSha.slice(0, 7)}). Commit it.`);
+console.log(
+  `Baseline written: ${path} (${Object.keys(snapshot.metrics).length} metrics, commit ${snapshot.gitSha.slice(0, 7)}). Commit it.`,
+);

@@ -1,7 +1,42 @@
 [
-  { "maxCaloriesPerSlice": 1000, "mustBeVegetarian": false, "excludedIngredients": [], "excludedTools": [], "maxNumberOfToppings": 5, "minNumberOfToppings": 3 },
-  { "maxCaloriesPerSlice": 700, "mustBeVegetarian": true, "excludedIngredients": [], "excludedTools": [], "maxNumberOfToppings": 4, "minNumberOfToppings": 2 },
-  { "maxCaloriesPerSlice": 500, "mustBeVegetarian": false, "excludedIngredients": ["pepperoni"], "excludedTools": ["knife"], "maxNumberOfToppings": 6, "minNumberOfToppings": 2 },
-  { "maxCaloriesPerSlice": 900, "mustBeVegetarian": false, "excludedIngredients": ["bacon", "anchovies"], "excludedTools": [], "maxNumberOfToppings": 5, "minNumberOfToppings": 3 },
-  { "maxCaloriesPerSlice": 1200, "mustBeVegetarian": false, "excludedIngredients": [], "excludedTools": ["scissors"], "maxNumberOfToppings": 7, "minNumberOfToppings": 4 }
+  {
+    "maxCaloriesPerSlice": 1000,
+    "mustBeVegetarian": false,
+    "excludedIngredients": [],
+    "excludedTools": [],
+    "maxNumberOfToppings": 5,
+    "minNumberOfToppings": 3
+  },
+  {
+    "maxCaloriesPerSlice": 700,
+    "mustBeVegetarian": true,
+    "excludedIngredients": [],
+    "excludedTools": [],
+    "maxNumberOfToppings": 4,
+    "minNumberOfToppings": 2
+  },
+  {
+    "maxCaloriesPerSlice": 500,
+    "mustBeVegetarian": false,
+    "excludedIngredients": ["pepperoni"],
+    "excludedTools": ["knife"],
+    "maxNumberOfToppings": 6,
+    "minNumberOfToppings": 2
+  },
+  {
+    "maxCaloriesPerSlice": 900,
+    "mustBeVegetarian": false,
+    "excludedIngredients": ["bacon", "anchovies"],
+    "excludedTools": [],
+    "maxNumberOfToppings": 5,
+    "minNumberOfToppings": 3
+  },
+  {
+    "maxCaloriesPerSlice": 1200,
+    "mustBeVegetarian": false,
+    "excludedIngredients": [],
+    "excludedTools": ["scissors"],
+    "maxNumberOfToppings": 7,
+    "minNumberOfToppings": 4
+  }
 ]

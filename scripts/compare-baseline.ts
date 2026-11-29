@@ -55,7 +55,13 @@ function toMarkdown(r: Comparison, cur: Snapshot, base?: Snapshot): string {
     const isRate = d.stat === 'rate' && !d.metric.startsWith('http_reqs');
     const f = (v?: number) => (d.metric === 'http_reqs' ? (v === undefined ? 'n/a' : `${v.toFixed(1)}/s`) : isRate ? fmtPct(v) : fmtMs(v));
     const delta = 'deltaPct' in d && d.deltaPct !== undefined ? `${d.deltaPct > 0 ? '+' : ''}${d.deltaPct.toFixed(1)}%` : '';
-    const st = { regression: ':red_circle: regression', improvement: ':green_circle: better', ok: 'ok', new: 'new', missing: ':warning: missing' }[d.status];
+    const st = {
+      regression: ':red_circle: regression',
+      improvement: ':green_circle: better',
+      ok: 'ok',
+      new: 'new',
+      missing: ':warning: missing',
+    }[d.status];
     lines.push(`| \`${d.metric}\` | ${d.stat} | ${f('baseline' in d ? d.baseline : undefined)} | ${f(d.current)} | ${delta} | ${st} |`);
   }
   lines.push('');

@@ -21,13 +21,21 @@
     "perf:compare": "tsx scripts/compare-baseline.ts",
     "perf:context": "tsx scripts/build-agent-context.ts",
     "baseline:update": "tsx scripts/update-baseline.ts",
-    "test:scripts": "tsx --test scripts/**/*.test.ts"
+    "test:scripts": "tsx --test scripts/**/*.test.ts",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,mjs,json}\"",
+    "format:check": "prettier --check \"**/*.{ts,mjs,json}\"",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test:scripts"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/k6": "^2.4.1",
     "@types/node": "^22.20.7",
     "cross-env": "^7.0.3",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.1",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
   }
 }
