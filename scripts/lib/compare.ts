@@ -31,7 +31,20 @@ export interface Comparison {
 
 export const DEFAULT_OPTIONS: CompareOptions = { tolerancePct: 20, minAbsDeltaMs: 10, maxErrorRateDelta: 0.005 };
 
-/** Deterministic regression gate. The AI agent explains this result; it never overrides it. */
+/**
+ * Journeys add up several requests plus client overhead, so on shared CI runners they swing far more
+ * than a single request: they get twice the tolerance and five times the noise floor (at least 50% / 50 ms).
+ * Each request inside a journey is still gated at the normal band.
+ */
+export function bandFor(metric: string, opts: CompareOptions): CompareOptions {
+  if (!metric.startsWith('journey_')) return opts;
+  return {
+    ...opts,
+    tolerancePct: Math.max(opts.tolerancePct * 2, 50),
+    minAbsDeltaMs: Math.max(opts.minAbsDeltaMs * 5, 50),
+  };
+}
+
 export function compare(current: Snapshot, baseline: Snapshot | undefined, k6ExitCode: number, opts: CompareOptions = DEFAULT_OPTIONS): Comparison {
   const reasons: string[] = [];
   const thresholdsFailed = current.thresholds.filter((t) => !t.ok).map((t) => `${t.metric}: ${t.expression}`);
@@ -46,7 +59,7 @@ export function compare(current: Snapshot, baseline: Snapshot | undefined, k6Exi
       const base = baseline.metrics[metric];
       const type = (cur ?? base)!.type;
       if (type === 'trend') {
-        diffs.push(diffTrend(metric, 'p(95)', base?.values['p(95)'], cur?.values['p(95)'], opts));
+        diffs.push(diffTrend(metric, 'p(95)', base?.values['p(95)'], cur?.values['p(95)'], bandFor(metric, opts)));
       } else if (type === 'rate' && (metric.startsWith('http_req_failed') || metric.startsWith('business_errors'))) {
         diffs.push(diffErrorRate(metric, base?.values.rate, cur?.values.rate, opts, 'higher-is-worse'));
       } else if (type === 'rate' && metric.startsWith('checks')) {

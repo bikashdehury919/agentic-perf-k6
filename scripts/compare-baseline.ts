@@ -17,6 +17,7 @@ const runInfo = existsSync(`${reportDir}/run-info.json`) ? JSON.parse(readFileSy
 const result = compare(current, baseline, Number(runInfo.exitCode ?? 0), {
   ...DEFAULT_OPTIONS,
   tolerancePct: Number(process.env.PERF_REGRESSION_TOLERANCE ?? DEFAULT_OPTIONS.tolerancePct),
+  minAbsDeltaMs: Number(process.env.PERF_NOISE_FLOOR_MS ?? DEFAULT_OPTIONS.minAbsDeltaMs),
 });
 
 writeFileSync(`${reportDir}/comparison.json`, JSON.stringify({ current, baselineSha: baseline?.gitSha, ...result }, null, 2));
