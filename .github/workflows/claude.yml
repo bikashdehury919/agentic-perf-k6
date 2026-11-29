@@ -12,10 +12,11 @@ on:
 
 jobs:
   claude:
+    # Public repo: only the owner and collaborators may start the agent (it has write access and the Claude token).
     if: |
-      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
-      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
-      (github.event_name == 'issues' && contains(github.event.issue.body, '@claude'))
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'),
+        github.event.comment.author_association || github.event.issue.author_association) &&
+      (contains(github.event.comment.body || '', '@claude') || contains(github.event.issue.body || '', '@claude'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -34,6 +35,8 @@ jobs:
           cache: npm
       - run: npm ci
       - uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: "K6_VERSION_HERE"
       - uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
