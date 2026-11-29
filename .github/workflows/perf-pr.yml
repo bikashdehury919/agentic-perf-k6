@@ -27,7 +27,10 @@ env:
   PROFILE: ${{ inputs.profile || 'smoke' }}
   TEST_ENV: ci
   CI: "true"
-  PERF_REGRESSION_TOLERANCE: "20"
+  # Smoke on a shared runner is a short, low-sample run: catch big regressions here (50% / 25 ms).
+  # The nightly load run has far more samples and keeps the strict default (20% / 10 ms).
+  PERF_REGRESSION_TOLERANCE: "50"
+  PERF_NOISE_FLOOR_MS: "25"
   # Empty -> docker-compose.yml default applies (so a PR that edits the compose file is what gets tested)
   QP_CPUS: ${{ inputs.target_cpus }}
   # Fork PRs get no secrets -> the AI step is skipped, the deterministic gate still runs.
