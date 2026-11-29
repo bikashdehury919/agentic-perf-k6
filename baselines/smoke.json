@@ -1,227 +1,227 @@
 {
   "profile": "smoke",
   "environment": "ci",
-  "gitSha": "1bbd6b0c8f83962068d44fdf430b395f61386d52",
-  "createdAt": "2026-11-29T09:47:17.154Z",
+  "gitSha": "a60c4950244a45bb28934b1bf448f02bfa048403",
+  "createdAt": "2026-11-29T11:12:32.099Z",
   "metrics": {
-    "http_req_duration{name:GET /api/tools}": {
-      "type": "trend",
+    "pizzas_recommended": {
+      "type": "counter",
       "values": {
-        "med": 0.579,
-        "max": 1.083,
-        "p(90)": 0.679,
-        "p(95)": 0.889,
-        "p(99)": 1.018,
-        "avg": 0.611,
-        "min": 0.496
-      }
-    },
-    "http_req_duration{name:POST /api/pizza}": {
-      "type": "trend",
-      "values": {
-        "min": 6.585,
-        "med": 64.947,
-        "max": 308.413,
-        "p(90)": 110.727,
-        "p(95)": 138.554,
-        "p(99)": 266.921,
-        "avg": 70.246
-      }
-    },
-    "http_req_duration": {
-      "type": "trend",
-      "values": {
-        "p(99)": 139.019,
-        "avg": 16.234,
-        "min": 0.455,
-        "med": 0.862,
-        "max": 308.413,
-        "p(90)": 72.031,
-        "p(95)": 93.778
-      }
-    },
-    "business_errors": {
-      "type": "rate",
-      "values": {
-        "passes": 0,
-        "fails": 310,
-        "rate": 0
-      }
-    },
-    "http_req_duration{name:POST /api/users/token/login}": {
-      "type": "trend",
-      "values": {
-        "p(90)": 65.518,
-        "p(95)": 65.518,
-        "p(99)": 65.518,
-        "avg": 65.518,
-        "min": 65.518,
-        "med": 65.518,
-        "max": 65.518
-      }
-    },
-    "http_req_duration{name:GET /api/ratings}": {
-      "type": "trend",
-      "values": {
-        "avg": 0.764,
-        "min": 0.59,
-        "med": 0.704,
-        "max": 1.436,
-        "p(90)": 0.949,
-        "p(95)": 1.049,
-        "p(99)": 1.344
-      }
-    },
-    "http_req_duration{expected_response:true}": {
-      "type": "trend",
-      "values": {
-        "p(90)": 72.031,
-        "p(95)": 93.778,
-        "p(99)": 139.019,
-        "avg": 16.234,
-        "min": 0.455,
-        "med": 0.862,
-        "max": 308.413
-      }
-    },
-    "journey_browse_duration": {
-      "type": "trend",
-      "values": {
-        "med": 63.273,
-        "max": 158.856,
-        "p(90)": 111.31,
-        "p(95)": 123.638,
-        "p(99)": 152.728,
-        "avg": 69.279,
-        "min": 14.934
+        "count": 72,
+        "rate": 2.247
       }
     },
     "http_req_duration{name:GET /api/pizza/:id}": {
       "type": "trend",
       "values": {
-        "avg": 1.64,
-        "min": 1.285,
-        "med": 1.615,
-        "max": 2.575,
-        "p(90)": 1.884,
-        "p(95)": 1.961,
-        "p(99)": 2.421
+        "p(99)": 1.926,
+        "avg": 1.755,
+        "min": 1.323,
+        "med": 1.793,
+        "max": 1.927,
+        "p(90)": 1.891,
+        "p(95)": 1.913
       }
     },
-    "http_req_duration{name:POST /api/users}": {
+    "http_req_duration{expected_response:true}": {
       "type": "trend",
       "values": {
-        "avg": 67.332,
-        "min": 67.332,
-        "med": 67.332,
-        "max": 67.332,
-        "p(90)": 67.332,
-        "p(95)": 67.332,
-        "p(99)": 67.332
-      }
-    },
-    "checks": {
-      "type": "rate",
-      "values": {
-        "fails": 0,
-        "rate": 1,
-        "passes": 619
-      }
-    },
-    "http_req_duration{name:GET /api/ingredients/:type}": {
-      "type": "trend",
-      "values": {
-        "p(99)": 1.299,
-        "avg": 0.671,
-        "min": 0.518,
-        "med": 0.634,
-        "max": 1.56,
-        "p(90)": 0.788,
-        "p(95)": 0.848
-      }
-    },
-    "http_req_failed": {
-      "type": "rate",
-      "values": {
-        "rate": 0,
-        "passes": 0,
-        "fails": 311
-      }
-    },
-    "http_reqs": {
-      "type": "counter",
-      "values": {
-        "count": 311,
-        "rate": 10.096
-      }
-    },
-    "pizzas_recommended": {
-      "type": "counter",
-      "values": {
-        "count": 67,
-        "rate": 2.175
-      }
-    },
-    "http_req_duration{name:POST /api/ratings}": {
-      "type": "trend",
-      "values": {
-        "avg": 1.016,
-        "min": 0.796,
-        "med": 0.97,
-        "max": 2.069,
-        "p(90)": 1.26,
-        "p(95)": 1.44,
-        "p(99)": 1.922
-      }
-    },
-    "ratings_created": {
-      "type": "counter",
-      "values": {
-        "count": 27,
-        "rate": 0.877
-      }
-    },
-    "http_req_duration{name:GET /api/doughs}": {
-      "type": "trend",
-      "values": {
-        "med": 0.888,
-        "max": 1.872,
-        "p(90)": 1.026,
-        "p(95)": 1.09,
-        "p(99)": 1.612,
-        "avg": 0.883,
-        "min": 0.556
-      }
-    },
-    "http_req_duration{name:GET /api/quotes}": {
-      "type": "trend",
-      "values": {
-        "p(90)": 0.868,
-        "p(95)": 1.125,
-        "p(99)": 1.467,
-        "avg": 0.751,
-        "min": 0.455,
-        "med": 0.759,
-        "max": 1.614
-      }
-    },
-    "iterations": {
-      "type": "counter",
-      "values": {
-        "count": 67,
-        "rate": 2.175
+        "min": 0.441,
+        "med": 0.894,
+        "max": 456.306,
+        "p(90)": 69.843,
+        "p(95)": 97.621,
+        "p(99)": 306.547,
+        "avg": 18.494
       }
     },
     "journey_rate_duration": {
       "type": "trend",
       "values": {
-        "p(95)": 218.202,
-        "p(99)": 296.999,
-        "avg": 84.561,
-        "min": 10.98,
-        "med": 73.807,
-        "max": 313.215,
-        "p(90)": 137.898
+        "p(95)": 361.005,
+        "p(99)": 433.125,
+        "avg": 90.039,
+        "min": 11.589,
+        "med": 47.834,
+        "max": 461.805,
+        "p(90)": 249.348
+      }
+    },
+    "ratings_created": {
+      "type": "counter",
+      "values": {
+        "count": 31,
+        "rate": 0.967
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "values": {
+        "passes": 0,
+        "fails": 332,
+        "rate": 0
+      }
+    },
+    "http_req_duration{name:POST /api/users}": {
+      "type": "trend",
+      "values": {
+        "avg": 78.013,
+        "min": 78.013,
+        "med": 78.013,
+        "max": 78.013,
+        "p(90)": 78.013,
+        "p(95)": 78.013,
+        "p(99)": 78.013
+      }
+    },
+    "http_req_duration{name:POST /api/users/token/login}": {
+      "type": "trend",
+      "values": {
+        "p(99)": 74.025,
+        "avg": 74.025,
+        "min": 74.025,
+        "med": 74.025,
+        "max": 74.025,
+        "p(90)": 74.025,
+        "p(95)": 74.025
+      }
+    },
+    "http_req_duration{name:GET /api/quotes}": {
+      "type": "trend",
+      "values": {
+        "min": 0.52,
+        "med": 0.817,
+        "max": 1.908,
+        "p(90)": 0.878,
+        "p(95)": 1.204,
+        "p(99)": 1.672,
+        "avg": 0.821
+      }
+    },
+    "checks": {
+      "type": "rate",
+      "values": {
+        "rate": 1,
+        "passes": 661,
+        "fails": 0
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "values": {
+        "count": 332,
+        "rate": 10.36
+      }
+    },
+    "http_req_duration{name:GET /api/ingredients/:type}": {
+      "type": "trend",
+      "values": {
+        "p(99)": 0.975,
+        "avg": 0.633,
+        "min": 0.502,
+        "med": 0.613,
+        "max": 1.05,
+        "p(90)": 0.74,
+        "p(95)": 0.807
+      }
+    },
+    "http_req_duration{name:POST /api/pizza}": {
+      "type": "trend",
+      "values": {
+        "p(95)": 285.127,
+        "p(99)": 389.228,
+        "avg": 79.991,
+        "min": 6.657,
+        "med": 62.175,
+        "max": 456.306,
+        "p(90)": 118.021
+      }
+    },
+    "journey_browse_duration": {
+      "type": "trend",
+      "values": {
+        "avg": 81.485,
+        "min": 14.803,
+        "med": 76.005,
+        "max": 339.347,
+        "p(90)": 117.026,
+        "p(95)": 135.265,
+        "p(99)": 267.222
+      }
+    },
+    "http_req_duration{name:GET /api/doughs}": {
+      "type": "trend",
+      "values": {
+        "min": 0.476,
+        "med": 0.954,
+        "max": 1.519,
+        "p(90)": 1.027,
+        "p(95)": 1.043,
+        "p(99)": 1.342,
+        "avg": 0.897
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "values": {
+        "min": 0.441,
+        "med": 0.894,
+        "max": 456.306,
+        "p(90)": 69.843,
+        "p(95)": 97.621,
+        "p(99)": 306.547,
+        "avg": 18.494
+      }
+    },
+    "http_req_duration{name:POST /api/ratings}": {
+      "type": "trend",
+      "values": {
+        "p(90)": 1.012,
+        "p(95)": 1.434,
+        "p(99)": 1.694,
+        "avg": 0.959,
+        "min": 0.767,
+        "med": 0.918,
+        "max": 1.704
+      }
+    },
+    "business_errors": {
+      "type": "rate",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 331
+      }
+    },
+    "http_req_duration{name:GET /api/tools}": {
+      "type": "trend",
+      "values": {
+        "min": 0.46,
+        "med": 0.553,
+        "max": 1.086,
+        "p(90)": 0.612,
+        "p(95)": 0.905,
+        "p(99)": 1.02,
+        "avg": 0.581
+      }
+    },
+    "http_req_duration{name:GET /api/ratings}": {
+      "type": "trend",
+      "values": {
+        "max": 1.325,
+        "p(90)": 1.028,
+        "p(95)": 1.132,
+        "p(99)": 1.292,
+        "avg": 0.769,
+        "min": 0.581,
+        "med": 0.713
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "values": {
+        "rate": 2.247,
+        "count": 72
       }
     }
   },
