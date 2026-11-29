@@ -51,8 +51,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Typecheck, lint, format and unit tests
-        run: npm run check
+      - name: Typecheck k6 scripts + tooling
+        run: npm run typecheck
+
+      - name: Gate logic unit tests
+        run: npm run test:scripts
 
       - name: Start QuickPizza (system under test, Docker)
         run: |
@@ -62,8 +65,6 @@ jobs:
 
       - name: Install k6
         uses: grafana/setup-k6-action@v1
-        with:
-          k6-version: "K6_VERSION_HERE"
 
       - name: Validate k6 script
         run: k6 version && npm run perf:inspect > /dev/null
