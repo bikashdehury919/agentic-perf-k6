@@ -1,0 +1,63 @@
+name: Performance · refresh baseline
+
+# Runs a profile on main and opens a PR that updates baselines/<profile>.json.
+# Every baseline change is reviewed (CODEOWNERS) instead of committed by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "Profile to re-baseline"
+        type: choice
+        options: [smoke, load]
+        default: smoke
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  PROFILE: ${{ inputs.profile }}
+  TEST_ENV: ci
+  CI: "true"
+
+jobs:
+  baseline:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Start QuickPizza
+        run: mkdir -p reports && npm run target:up
+
+      - uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1
+        with:
+          k6-version: "K6_VERSION_HERE"
+
+      - name: Run k6 (${{ env.PROFILE }})
+        run: npm run perf:run # fails on SLO breach -> no baseline from a bad run
+
+      - name: Promote run to baseline
+        run: npm run baseline:update
+
+      - name: Open baseline PR
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
+        with:
+          branch: perf/baseline-${{ env.PROFILE }}
+          add-paths: baselines/${{ env.PROFILE }}.json
+          commit-message: "chore(perf): refresh ${{ env.PROFILE }} baseline (CI run ${{ github.run_id }})"
+          title: "chore(perf): refresh ${{ env.PROFILE }} baseline"
+          body: |
+            Baseline recorded on a GitHub runner from `main` at ${{ github.sha }}.
+            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+            Review the numbers before merging: a baseline defines what "normal" means for the gate.
+          delete-branch: true
