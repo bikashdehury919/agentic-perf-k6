@@ -40,7 +40,7 @@ jobs:
 
       - uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1
         with:
-          k6-version: "K6_VERSION_HERE"
+          k6-version: "2.4.0"
 
       - name: Run k6 (${{ env.PROFILE }})
         run: npm run perf:run # fails on SLO breach -> no baseline from a bad run
