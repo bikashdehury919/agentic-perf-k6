@@ -1,0 +1,8 @@
+# Changes to the gate, the targets, CI and the AI's permissions need the owner's review.
+/.github/            @bikashdehury919
+/.claude/            @bikashdehury919
+/CLAUDE.md           @bikashdehury919
+/baselines/          @bikashdehury919
+/perf/config/slo.ts  @bikashdehury919
+/scripts/lib/        @bikashdehury919
+/docker-compose.yml  @bikashdehury919
